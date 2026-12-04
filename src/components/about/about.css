@@ -1,0 +1,171 @@
+.about {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 60px;
+  place-content: center;
+  place-items: center;
+  padding-inline: 5%;
+
+  .about-texte {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 62ch;
+
+    /* // longueur de ligne confortable  */
+
+    .about-label {
+      width: fit-content;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--text-secondary);
+      font-family: "Cormorant Garamond", serif;
+      font-size: x-large;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+      line-height: 1.15;
+      color: var(--text-primary);
+
+      em {
+        font-style: normal;
+        color: var(--accent-color);
+      }
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.75;
+      color: var(--text-secondary-visible);
+      font-weight: 700;
+    }
+  }
+
+  .about-points {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 8px 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      background: var(--surface-color);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition:
+        transform 0.25s ease,
+        border-color 0.25s ease;
+
+      i {
+        font-size: 1.4rem;
+        color: var(--accent-color);
+      }
+
+      &:hover {
+        transform: translateY(-4px);
+        border-color: var(--primary-color);
+      }
+    }
+  }
+
+  .about-dispo {
+    font-weight: 600;
+    color: var(--text-primary) !important;
+  }
+
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    .btn-principal {
+      background: var(--accent-color);
+      color: var(--surface-color);
+    }
+
+    .btn-secondaire {
+      border: 1px solid var(--text-muted);
+      color: inherit;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 60px 5%;
+
+    .about-points {
+      grid-template-columns: 1fr;
+    }
+
+    la carte passe sous le texte,
+    centrée > :last-child {
+      justify-self: center;
+    }
+  }
+}
+
+/* // ---------- Keyframes ----------  */
+@keyframes about-monter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes about-souligner {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes about-entrer-droite {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

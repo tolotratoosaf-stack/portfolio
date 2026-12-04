@@ -1,0 +1,135 @@
+.competenceCard {
+  position: relative;
+  width: 300px;
+  max-height: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 10px 10px 20px;
+
+  background-color: var(--surface-color);
+  border-radius: 12px;
+  box-shadow: 0 5px 10px var(--shadow-box);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 24px var(--shadow-box);
+  }
+
+  h2 {
+    padding-inline: 8px;
+    padding-top: 6px;
+    font-size: 1.3rem;
+    color: var(--text-muted);
+  }
+
+  figure {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+    transition: all 0.4s ease;
+
+    img {
+      display: block;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+  }
+
+  &:hover figure img {
+    transform: scale(1.05);
+  }
+
+  dl {
+    display: flex;
+    flex-direction: column;
+    padding-inline: 8px;
+
+    div {
+      display: grid;
+      gap: 4px;
+      padding-block: 8px;
+      border-bottom: 1px solid var(--shadow-box);
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+
+    dt {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    dd,
+    .badge {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin: 0;
+      transition:
+        max-height 0.35s ease,
+        opacity 0.3s ease;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      opacity: 0.8;
+    }
+
+    .projet {
+      display: flex;
+      gap: 5px;
+
+      .linkProjet {
+        color: var(--accent-color);
+        opacity: 0;
+        height: 0;
+        transition: all 0.3s ease;
+      }
+    }
+  }
+
+  .badge {
+    justify-self: start;
+    margin-top: 4px;
+    padding: 2px 10px;
+    font-size: 0.75rem;
+    text-decoration: none;
+    color: var(--text-muted);
+    background-color: var(--secondary-color);
+    border-radius: 999px;
+  }
+
+  a.badge:hover {
+    opacity: 0.7;
+  }
+
+  &:hover dl dd {
+    max-height: 5em;
+    opacity: 0.8;
+  }
+
+  &:hover dl .badge {
+    max-height: 2em;
+    opacity: 1;
+  }
+
+  &:hover dl .projet .linkProjet {
+    opacity: 1;
+    height: fit-content;
+  }
+
+  &:hover figure {
+    display: none;
+  }
+}

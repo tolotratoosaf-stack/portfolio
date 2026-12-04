@@ -1,0 +1,50 @@
+.titleProjet {
+  position: relative;
+  height: 200px;
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  place-content: center;
+  place-items: center;
+  text-transform: uppercase;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-size: clamp(1.8rem, 5vw, 5rem);
+  --face: 0.7em;
+  line-height: var(--face);
+  color: var(--text-primary);
+  text-align: center;
+  perspective: 1500px;
+
+  user-select: none;
+  pointer-events: none;
+
+  .letter {
+    position: relative;
+    width: 100%;
+    height: var(--face);
+    transform-style: preserve-3d;
+    animation: rotateCube 4s linear infinite;
+    animation-delay: calc(var(--l) * 0.15s);
+
+    span {
+      position: absolute;
+      inset: 0;
+      transform: rotateX(calc(var(--i) * 90deg))
+        translateZ(calc(var(--face) / 2));
+      backface-visibility: hidden;
+    }
+
+    span:nth-child(odd) {
+      color: transparent;
+      -webkit-text-stroke: 1px var(--gold-color);
+    }
+  }
+}
+
+@keyframes rotateCube {
+  from {
+    transform: rotateX(0deg);
+  }
+  to {
+    transform: rotateX(-360deg);
+  }
+}

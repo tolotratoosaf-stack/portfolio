@@ -1,0 +1,8 @@
+footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  text-align: center;
+}

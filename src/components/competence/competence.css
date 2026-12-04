@@ -1,0 +1,53 @@
+#competence {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  gap: 50px;
+  padding-block: 40px 100px; /* 100px = place pour ton nav fixe */
+  position: relative;
+
+  .competenceSection {
+    font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+    line-height: 1.15;
+    color: var(--text-primary);
+  }
+
+  .article {
+    display: flex;
+    justify-content: center;
+  }
+
+  .fanItem {
+    /* position de la carte par rapport au centre : -1, 0, 1 pour 3 cartes */
+    --offset: calc(var(--i) - (var(--n) - 1) / 2);
+    --angle: 8deg;
+
+    margin-inline: -40px;
+    z-index: var(--i);
+
+    /* pivot placé sous la carte : les cartes s'ouvrent en arc */
+    transform-origin: 50% 150%;
+    transform: rotate(calc(var(--offset) * var(--angle)));
+    transition:
+      transform 0.4s ease,
+      z-index 0s;
+
+    &:hover {
+      z-index: 10;
+      transform: rotate(0deg) translateY(-10px) scale(1.05);
+    }
+  }
+}
+
+/* sur petit écran, l'éventail ne tient pas : on empile */
+@media (max-width: 1000px) {
+  .competenceCard dl dd {
+    max-height: none;
+    opacity: 0.8;
+  }
+
+  .competenceCard dl .badge {
+    max-height: none;
+    opacity: 1;
+  }
+}

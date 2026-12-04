@@ -1,0 +1,87 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+  position: relative;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 7px;
+  background-color: var(--secondary-color);
+}
+::-webkit-scrollbar-track {
+  position: relative;
+  background-color: var(--primary-color);
+  border-radius: 7px;
+}
+
+:root {
+  /* Couleurs principales */
+  --primary-color: #f4eee5;
+  --secondary-color: #171717;
+  --accent-color: #a66f58;
+
+  /* Couleurs complémentaires */
+  --gold-color: #c5a77d;
+  --surface-color: #fbf8f3;
+  --border-color: #d8cec2;
+
+  /* Textes */
+  --text-primary: #171717;
+  --text-secondary: #827970;
+  --text-secondary-visible: #272625;
+  --text-muted: #a69b91;
+
+  /* États */
+  --success-color: #657c65;
+  --danger-color: #a64f4f;
+
+  /* Ombres */
+  --shadow-box: #171717ad;
+  --soft-shadow-box: #53535380;
+}
+
+html {
+  overflow-anchor: none;
+  scrollbar-gutter: stable;
+  overflow-x: clip;
+}
+
+body {
+  width: 99dvw;
+  min-height: 100dvh;
+
+  padding-inline: clamp(5px, 8dvw, 200px);
+  padding-top: 100px;
+
+  background: url(/fond/pdc.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+
+  color: var(--text-primary);
+
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  font-family: "Cormorant Garamond", serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+li {
+  list-style: square;
+}

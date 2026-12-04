@@ -1,0 +1,231 @@
+#acceuil {
+  position: relative;
+  width: 100%;
+  min-height: 540px;
+  padding-bottom: 30px;
+  padding-inline: 10px;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  .photo {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content; /* la zone s'adapte au texte le plus large */
+    user-select: none;
+    pointer-events: none;
+
+    h1 {
+      position: relative; /* surtout pas de z-index ici */
+      bottom: -150px;
+      text-align: center;
+      text-transform: uppercase;
+      font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+      font-size: 8em;
+      font-weight: 900;
+      line-height: 90px;
+      letter-spacing: 16px;
+      /* white-space: nowrap; */
+
+      span {
+        display: block;
+      }
+
+      .plein {
+        position: relative;
+        z-index: 0; /* derrière l'image */
+        color: var(--text-primary);
+      }
+
+      .stroke {
+        position: absolute;
+        inset: 0; /* se superpose exactement au texte plein */
+        z-index: 2; /* devant l'image */
+        color: transparent;
+        -webkit-text-stroke: 1px var(--primary-color);
+      }
+    }
+
+    img {
+      position: relative;
+      z-index: 1;
+      height: 500px;
+      object-fit: contain;
+      left: 50%;
+      transform: translateX(-50%);
+      filter: drop-shadow(5px 0 0 var(--text-muted))
+        drop-shadow(-5px 0 0 var(--text-muted))
+        drop-shadow(0 5px 0 var(--text-muted))
+        drop-shadow(0 -5px 0 var(--text-muted));
+    }
+  }
+
+  .left,
+  .right {
+    width: 30%;
+    font-size: larger;
+    position: relative;
+    z-index: 3; /* au-dessus de la photo et du texte contour */
+  }
+
+  .right {
+    text-align: right;
+  }
+
+  .left {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+
+    p {
+      margin: 0;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .lien-projets {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--text-secondary);
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-family: "Cormorant Garamond", serif;
+      font-size: x-large;
+      font-weight: 700;
+      transition: gap 0.3s ease;
+
+      i {
+        transition: transform 0.3s ease;
+      }
+
+      &:hover {
+        gap: 14px;
+
+        i {
+          transform: translateX(4px);
+        }
+      }
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border: 1px solid var(--text-muted);
+        border-radius: 8px;
+        color: inherit;
+        text-decoration: none;
+        font-size: medium;
+        font-weight: 600;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.1);
+          transform: translateY(-2px);
+        }
+      }
+    }
+  }
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes monter {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+  }
+}
+
+@keyframes entrer-gauche {
+  from {
+    opacity: 0;
+    translate: -40px 0;
+  }
+}
+
+@keyframes entrer-droite {
+  from {
+    opacity: 0;
+    translate: 40px 0;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px rgba(46, 204, 113, 0);
+  }
+}
+
+/* Titre + photo : apparition en profondeur (fond → photo → contour) */
+#acceuil .photo h1 .plein {
+  animation: monter 0.8s ease-out 0.1s backwards;
+}
+
+#acceuil .photo img {
+  animation: monter 0.8s ease-out 0.25s backwards;
+}
+
+#acceuil .photo h1 .stroke {
+  animation: monter 0.8s ease-out 0.4s backwards;
+}
+
+/* Colonne gauche : éléments l'un après l'autre */
+#acceuil .left > * {
+  animation: entrer-gauche 0.7s ease-out backwards;
+}
+#acceuil .left > :nth-child(1) {
+  animation-delay: 0.5s;
+}
+#acceuil .left > :nth-child(2) {
+  animation-delay: 0.65s;
+}
+#acceuil .left > :nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+/* Colonne droite */
+#acceuil .right p {
+  animation: entrer-droite 0.7s ease-out 0.6s backwards;
+}
+
+/* Point de disponibilité */
+#acceuil .left p .dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: #2ecc71;
+  animation: pulse 2s ease-out infinite;
+}
+
+/* Respect des préférences d'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+  #acceuil *,
+  #acceuil *::before,
+  #acceuil *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
